@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dinesh Kumar Reddy — DevOps Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#050709;
+  --surface:#0d1117;
+  --card:#111827;
+  --border:rgba(48,54,68,0.8);
+  --border-g:rgba(0,200,100,0.2);
+  --text:#c9d1d9;
+  --dim:#6e7681;
+  --head:#f0f6fc;
+  --g:#00e676;
+  --g2:#00b4d8;
+  --amber:#f59e0b;
+  --mono:'JetBrains Mono',monospace;
+  --sans:'Space Grotesk',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.7;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.025) 2px,rgba(0,0,0,0.025) 4px);pointer-events:none;z-index:999}
+.grid-bg{position:fixed;inset:0;z-index:0;background-image:linear-gradient(rgba(0,230,118,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,230,118,.04) 1px,transparent 1px);background-size:32px 32px}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:.9rem 3rem;background:rgba(5,7,9,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--mono);font-size:13px;color:var(--g);display:flex;align-items:center;gap:.5rem}
+.nav-logo::before{content:'$ ';color:var(--dim)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-family:var(--mono);font-size:12px;color:var(--dim);text-decoration:none;letter-spacing:.08em;transition:color .2s}
+.nav-links a:hover{color:var(--g)}
+.nav-links a::before{content:'./';color:var(--g);opacity:.45}
+
+.ticker{position:fixed;bottom:0;left:0;right:0;z-index:200;background:var(--surface);border-top:1px solid var(--border);padding:.4rem 0;overflow:hidden}
+.ticker-inner{display:flex;gap:4rem;animation:scrolltick 32s linear infinite;width:max-content}
+.t-item{font-family:var(--mono);font-size:11px;color:var(--dim);white-space:nowrap;display:flex;align-items:center;gap:.5rem}
+.ok{color:var(--g)}.run{color:var(--amber)}
+@keyframes scrolltick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 2.5rem;position:relative;z-index:1}
+
+#hero{min-height:100vh;display:flex;align-items:center;padding:7rem 0 5rem}
+.term{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:2.25rem;max-width:600px}
+.term-bar{background:#161b22;padding:.5rem 1rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--border)}
+.dot{width:12px;height:12px;border-radius:50%}
+.dr{background:#ff5f57}.dy{background:#febc2e}.dg{background:#28c840}
+.term-bar span{font-family:var(--mono);font-size:11px;color:var(--dim);margin-left:.4rem}
+.term-body{padding:1.1rem 1.4rem;font-family:var(--mono);font-size:13px;line-height:2.1}
+.p{color:var(--g)}.cmd{color:var(--head)}.out{color:var(--dim)}.val{color:var(--g2)}.hi{color:var(--g)}
+.cur{display:inline-block;width:8px;height:14px;background:var(--g);vertical-align:middle;animation:blink .8s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+
+h1.hname{font-size:clamp(2.2rem,5vw,4rem);font-weight:700;color:var(--head);letter-spacing:-.03em;line-height:1.05;margin-bottom:.5rem}
+h1.hname em{font-style:normal;color:var(--g)}
+.hsub{font-family:var(--mono);font-size:.9rem;color:var(--dim);margin-bottom:1.1rem}
+.hsub span{color:var(--g2)}
+.hdesc{font-size:.97rem;color:#8b949e;max-width:510px;line-height:1.8;margin-bottom:1.9rem}
+.btns{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.65rem 1.35rem;border-radius:6px;font-family:var(--mono);font-size:13px;font-weight:500;text-decoration:none;cursor:pointer;border:none;transition:all .2s;letter-spacing:.03em}
+.btn-g{background:var(--g);color:#050709}
+.btn-g:hover{background:#00ff88;transform:translateY(-2px)}
+.btn-o{background:transparent;color:var(--text);border:1px solid var(--border-g)}
+.btn-o:hover{border-color:var(--g);color:var(--g);transform:translateY(-2px)}
+
+.kpi-row{display:flex;gap:2.5rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border);flex-wrap:wrap}
+.kpi-num{font-family:var(--mono);font-size:2rem;font-weight:700;color:var(--g);line-height:1}
+.kpi-lbl{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;margin-top:.25rem}
+
+#pipeline{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:2.5rem 0}
+.pipe-scroll{overflow-x:auto;padding:.5rem 0}
+.pipe-flow{display:flex;align-items:center;min-width:660px}
+.stage{flex:1;text-align:center;position:relative;padding:1rem .4rem}
+.stage::after{content:'→';position:absolute;right:-10px;top:50%;transform:translateY(-50%);color:var(--g);font-size:1rem;z-index:2}
+.stage:last-child::after{display:none}
+.s-ico{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin:0 auto .6rem;font-size:20px;border:1px solid var(--border-g);background:rgba(0,230,118,.06)}
+.s-name{font-family:var(--mono);font-size:10px;color:var(--g);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.2rem}
+.s-tool{font-size:11px;color:var(--dim)}
+.pipe-lbl{font-family:var(--mono);font-size:11px;color:var(--g);text-transform:uppercase;letter-spacing:.15em;display:flex;align-items:center;gap:.5rem;margin-bottom:1.25rem}
+.pipe-lbl::before{content:'#';color:var(--dim)}
+
+.sec{padding:5rem 0}
+.stag{font-family:var(--mono);font-size:11px;color:var(--g);text-transform:uppercase;letter-spacing:.15em;margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem}
+.stag::before{content:'#';color:var(--dim)}
+.stitle{font-size:1.85rem;font-weight:700;color:var(--head);letter-spacing:-.02em;margin-bottom:2.25rem}
+
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:.85rem}
+.sk{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.1rem 1.2rem;transition:border-color .2s,transform .2s}
+.sk:hover{border-color:var(--border-g);transform:translateY(-3px)}
+.sk-cat{font-family:var(--mono);font-size:10px;color:var(--g);text-transform:uppercase;letter-spacing:.12em;margin-bottom:.6rem}
+.tags{display:flex;flex-wrap:wrap;gap:.3rem}
+.tag{font-family:var(--mono);font-size:11px;background:rgba(0,230,118,.05);border:1px solid rgba(0,230,118,.12);color:#86efac;padding:3px 8px;border-radius:4px}
+
+.exp-card{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--g);border-radius:8px;padding:2rem}
+.exp-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.75rem;margin-bottom:1.2rem}
+.exp-org{font-family:var(--mono);font-size:12px;color:var(--g2);margin-bottom:.25rem}
+.exp-role{font-size:1.15rem;font-weight:700;color:var(--head)}
+.exp-date{font-family:var(--mono);font-size:11px;color:var(--dim);background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:20px;padding:4px 12px;white-space:nowrap}
+.exp-ul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.exp-ul li{display:flex;gap:.6rem;color:#8b949e;font-size:.91rem;line-height:1.65}
+.exp-ul li::before{content:'▸';color:var(--g);flex-shrink:0;margin-top:2px}
+
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(450px,1fr));gap:1.4rem}
+.proj{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.85rem;display:flex;flex-direction:column;gap:.9rem;transition:border-color .25s,transform .25s}
+.proj:hover{border-color:var(--border-g);transform:translateY(-4px)}
+.proj-badge{font-family:var(--mono);font-size:10px;color:var(--amber);text-transform:uppercase;letter-spacing:.12em;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.18);border-radius:20px;padding:3px 10px;width:fit-content}
+.proj-title{font-size:1.08rem;font-weight:700;color:var(--head);line-height:1.3}
+.proj-desc{font-size:.87rem;color:#8b949e;line-height:1.7}
+.pts{display:flex;flex-direction:column;gap:.35rem}
+.pt{display:flex;align-items:flex-start;gap:.45rem;font-size:.82rem;color:#6e7681}
+.pt::before{content:'→';color:var(--g);flex-shrink:0}
+.techs{display:flex;flex-wrap:wrap;gap:.3rem;padding-top:.7rem;border-top:1px solid var(--border);margin-top:auto}
+.tech{font-family:var(--mono);font-size:10px;color:var(--dim);background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:4px;padding:3px 8px}
+.gh{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--mono);font-size:12px;font-weight:500;color:var(--g);text-decoration:none;padding:.4rem .9rem;border:1px solid var(--border-g);border-radius:6px;transition:background .2s,transform .2s;word-break:break-all}
+.gh:hover{background:rgba(0,230,118,.08);transform:translateY(-1px)}
+.gh svg{width:14px;height:14px;fill:currentColor;flex-shrink:0}
+
+.edu{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.65rem 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.edu-deg{font-size:1.02rem;font-weight:700;color:var(--head)}
+.edu-uni{font-family:var(--mono);font-size:12px;color:var(--g2);margin-top:.3rem}
+.edu-yr{font-family:var(--mono);font-size:12px;color:var(--dim);background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:20px;padding:5px 14px}
+
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.9rem}
+.ach{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.4rem;transition:border-color .2s}
+.ach:hover{border-color:var(--border-g)}
+.ach-ico{font-size:22px;margin-bottom:.8rem}
+.ach-t{font-size:.92rem;font-weight:700;color:var(--head);margin-bottom:.4rem}
+.ach-d{font-size:.82rem;color:var(--dim);line-height:1.6}
+
+#contact{background:var(--surface);border-top:1px solid var(--border)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.ch{font-size:2.1rem;font-weight:700;color:var(--head);letter-spacing:-.02em;line-height:1.1;margin-bottom:.9rem}
+.ch em{font-style:normal;color:var(--g)}
+.csub{color:var(--dim);font-size:.92rem;margin-bottom:1.65rem}
+.clinks{display:flex;flex-direction:column;gap:.7rem}
+.clink{display:flex;align-items:center;gap:.7rem;color:#8b949e;text-decoration:none;font-size:.9rem;transition:color .2s}
+.clink:hover{color:var(--g)}
+.cico{width:35px;height:35px;border-radius:8px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cico svg{width:15px;height:15px;fill:var(--dim)}
+
+footer{border-top:1px solid var(--border);padding:1.65rem 2.5rem 3rem;text-align:center;font-family:var(--mono);font-size:11px;color:var(--dim);position:relative;z-index:1}
+
+@media(max-width:680px){
+  nav{padding:.8rem 1.25rem}.nav-links{gap:1rem}
+  .wrap{padding:0 1.25rem}#hero{padding:6rem 0 3rem}
+  .proj-grid{grid-template-columns:1fr}.cg{grid-template-columns:1fr;gap:2rem}
+}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<nav>
+  <div class="nav-logo">dinesh@devops:~</div>
+  <ul class="nav-links">
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#experience">exp</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="wrap">
+    <div class="term">
+      <div class="term-bar">
+        <div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div>
+        <span>bash — dinesh@nrsc-isro ~ — 80×24</span>
+      </div>
+      <div class="term-body">
+        <div><span class="p">dinesh@nrsc-isro:~$</span> <span class="cmd">whoami</span></div>
+        <div class="out">→ <span class="hi">DevOps Engineer</span> @ NRSC – ISRO, Hyderabad</div>
+        <div><span class="p">dinesh@nrsc-isro:~$</span> <span class="cmd">uptime</span></div>
+        <div class="out">→ <span class="val">1.5+ years</span> of production infrastructure</div>
+        <div><span class="p">dinesh@nrsc-isro:~$</span> <span class="cmd">cat stack.txt</span></div>
+        <div class="out">→ AWS · K8s · Docker · Terraform · Ansible · Jenkins</div>
+        <div><span class="p">dinesh@nrsc-isro:~$</span> <span class="cmd">./hire_me.sh</span> <span class="cur"></span></div>
+      </div>
+    </div>
+
+    <h1 class="hname">Annavaram<br><em>Dinesh Kumar Reddy</em></h1>
+    <p class="hsub">DevOps Engineer &nbsp;·&nbsp; <span>Hyderabad, India</span> &nbsp;·&nbsp; <span>NRSC – ISRO</span></p>
+    <p class="hdesc">Results-driven DevOps engineer building resilient cloud infrastructure, end-to-end CI/CD pipelines, and infrastructure-as-code at ISRO's National Remote Sensing Centre.</p>
+
+    <div class="btns">
+      <a href="Annavaram_Dinesh_Kumar_Reddy_Resume.pdf" download="Annavaram_Dinesh_Kumar_Reddy_Resume.pdf" class="btn btn-g">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Resume
+      </a>
+      <a href="#projects" class="btn btn-o">View Projects</a>
+      <a href="https://hashnode.com/@dinesh29702" target="_blank" class="btn btn-o">Blog ↗</a>
+    </div>
+
+    <div class="kpi-row">
+      <div><div class="kpi-num">1.5+</div><div class="kpi-lbl">Yrs at ISRO</div></div>
+      <div><div class="kpi-num">20+</div><div class="kpi-lbl">Servers Automated</div></div>
+      <div><div class="kpi-num">60%</div><div class="kpi-lbl">Provisioning Cut</div></div>
+      <div><div class="kpi-num">99.9%</div><div class="kpi-lbl">Uptime</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PIPELINE -->
+<section id="pipeline">
+  <div class="wrap">
+    <div class="pipe-lbl">ci/cd pipeline</div>
+    <div class="pipe-scroll">
+      <div class="pipe-flow">
+        <div class="stage"><div class="s-ico">📝</div><div class="s-name">Code</div><div class="s-tool">GitHub</div></div>
+        <div class="stage"><div class="s-ico">🔨</div><div class="s-name">Build</div><div class="s-tool">Maven</div></div>
+        <div class="stage"><div class="s-ico">🔍</div><div class="s-name">Scan</div><div class="s-tool">SonarQube</div></div>
+        <div class="stage"><div class="s-ico">📦</div><div class="s-name">Artifact</div><div class="s-tool">Nexus</div></div>
+        <div class="stage"><div class="s-ico">🐳</div><div class="s-name">Container</div><div class="s-tool">Docker</div></div>
+        <div class="stage"><div class="s-ico">☸️</div><div class="s-name">Deploy</div><div class="s-tool">Kubernetes</div></div>
+        <div class="stage"><div class="s-ico">📊</div><div class="s-name">Monitor</div><div class="s-tool">Grafana</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="sec">
+  <div class="wrap">
+    <div class="stag">technical skills</div>
+    <div class="stitle">Stack &amp; Tools</div>
+    <div class="skill-grid">
+      <div class="sk"><div class="sk-cat">Cloud Platforms</div><div class="tags"><span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">GCP</span></div></div>
+      <div class="sk"><div class="sk-cat">Containers &amp; Orch.</div><div class="tags"><span class="tag">Docker</span><span class="tag">Kubernetes</span></div></div>
+      <div class="sk"><div class="sk-cat">CI/CD</div><div class="tags"><span class="tag">Jenkins</span><span class="tag">GitHub Actions</span><span class="tag">Maven</span><span class="tag">Nexus</span></div></div>
+      <div class="sk"><div class="sk-cat">IaC &amp; Automation</div><div class="tags"><span class="tag">Terraform</span><span class="tag">Ansible</span></div></div>
+      <div class="sk"><div class="sk-cat">Monitoring</div><div class="tags"><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Splunk</span><span class="tag">ELK</span></div></div>
+      <div class="sk"><div class="sk-cat">OS &amp; Scripting</div><div class="tags"><span class="tag">Linux</span><span class="tag">Ubuntu/RHEL</span><span class="tag">Bash</span><span class="tag">Python</span></div></div>
+      <div class="sk"><div class="sk-cat">Networking</div><div class="tags"><span class="tag">VPC</span><span class="tag">DNS</span><span class="tag">VPN</span><span class="tag">Load Balancers</span></div></div>
+      <div class="sk"><div class="sk-cat">Security</div><div class="tags"><span class="tag">SonarQube</span><span class="tag">Nessus</span><span class="tag">IAM</span><span class="tag">ACM</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="wrap sec">
+    <div class="stag">professional experience</div>
+    <div class="stitle">Where I've Worked</div>
+    <div class="exp-card">
+      <div class="exp-top">
+        <div>
+          <div class="exp-org">NRSC — National Remote Sensing Centre (ISRO)</div>
+          <div class="exp-role">DevOps Engineer</div>
+        </div>
+        <div class="exp-date">May 2024 – Present · Hyderabad</div>
+      </div>
+      <ul class="exp-ul">
+        <li>Administered Linux-based servers (Ubuntu, RHEL, Kali) — OS patching, user access management, and performance tuning maintaining 99.9% system uptime.</li>
+        <li>Managed AWS cloud infrastructure including EC2, S3, VPC, Security Groups, and IAM roles ensuring secure and cost-efficient cloud operations.</li>
+        <li>Automated configuration management and deployments across 20+ Linux servers using Ansible playbooks, reducing manual provisioning effort by 60%.</li>
+        <li>Maintained Git/GitHub repositories using GitFlow branching strategy, enforcing code reviews and merge controls across teams.</li>
+        <li>Managed network components including Firewall rules, VPN tunnels, DNS resolution, and Load Balancer configurations.</li>
+        <li>Performed vulnerability assessments using Tenable Nessus to identify and remediate security risks across Linux servers and network devices.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="sec">
+  <div class="wrap">
+    <div class="stag">projects</div>
+    <div class="stitle">Production-Grade Builds</div>
+    <div class="proj-grid">
+
+      <div class="proj">
+        <div class="proj-badge">⚙ CI/CD Pipeline</div>
+        <div class="proj-title">Three-Tier Architecture CI/CD Deployment Pipeline</div>
+        <div class="proj-desc">Production-grade three-tier architecture with full CI/CD automation — code commit to live Kubernetes deployment in under 15 minutes, zero manual intervention.</div>
+        <div class="pts">
+          <div class="pt">Jenkins triggers Maven builds on GitHub push with SonarQube quality gates</div>
+          <div class="pt">All tiers containerized with Docker; Kubernetes rolling updates with liveness/readiness probes</div>
+          <div class="pt">Artifacts published to Nexus Repository Manager for versioned dependency control</div>
+          <div class="pt">Prometheus + Grafana observability for real-time pod health, CPU, memory &amp; latency</div>
+        </div>
+        <div class="techs">
+          <span class="tech">Maven</span><span class="tech">Jenkins</span><span class="tech">SonarQube</span>
+          <span class="tech">Nexus</span><span class="tech">Docker</span><span class="tech">Kubernetes</span>
+          <span class="tech">Prometheus</span><span class="tech">Grafana</span><span class="tech">GitHub</span>
+        </div>
+        <a href="https://github.com/Dineshvirat123/THREE-TIER-PROJECT" target="_blank" class="gh">
+          <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+          github.com/Dineshvirat123/THREE-TIER-PROJECT
+        </a>
+      </div>
+
+      <div class="proj">
+        <div class="proj-badge">☁ Disaster Recovery</div>
+        <div class="proj-title">Three-Tier AWS Architecture with Cross-Region DR</div>
+        <div class="proj-desc">Fully Terraform-provisioned AWS architecture with cross-region disaster recovery, Route 53 DNS failover, and SSL/TLS termination — resilient to full region outages.</div>
+        <div class="pts">
+          <div class="pt">EC2 Auto Scaling Groups behind ALB across multiple AZs for elastic fault tolerance</div>
+          <div class="pt">RDS Multi-AZ standby + cross-region backup instance for automated failover</div>
+          <div class="pt">Route 53 DNS failover policies for automatic traffic rerouting to secondary region</div>
+          <div class="pt">ACM SSL/TLS at ALB + least-privilege IAM and VPC security group controls</div>
+        </div>
+        <div class="techs">
+          <span class="tech">Terraform</span><span class="tech">EC2</span><span class="tech">Auto Scaling</span>
+          <span class="tech">ALB</span><span class="tech">RDS</span><span class="tech">Route 53</span>
+          <span class="tech">ACM</span><span class="tech">VPC</span><span class="tech">IAM</span>
+        </div>
+        <a href="https://github.com/Dineshvirat123/Three-Tier-Application" target="_blank" class="gh">
+          <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+          github.com/Dineshvirat123/Three-Tier-Application
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="wrap sec">
+    <div class="stag">education</div>
+    <div class="stitle">Academic Background</div>
+    <div class="edu">
+      <div>
+        <div class="edu-deg">B.Tech — Computer Science &amp; Engineering</div>
+        <div class="edu-uni">SRM University, Chennai</div>
+      </div>
+      <div class="edu-yr">2020 – 2024</div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements" class="sec">
+  <div class="wrap">
+    <div class="stag">achievements</div>
+    <div class="stitle">Recognition</div>
+    <div class="ach-grid">
+      <div class="ach"><div class="ach-ico">🏆</div><div class="ach-t">Neo Codeathon Champion 2024</div><div class="ach-d">Won competitive coding hackathon demonstrating strong algorithmic and problem-solving skills.</div></div>
+      <div class="ach"><div class="ach-ico">✍️</div><div class="ach-t">Active Technical Blogger</div><div class="ach-d">Publishing DevOps tutorials, cloud architecture guides, and project walkthroughs on Hashnode.</div></div>
+      <div class="ach"><div class="ach-ico">🚀</div><div class="ach-t">Full DevOps Ownership</div><div class="ach-d">Independently designed and deployed two production-grade systems end-to-end from scratch.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap sec">
+    <div class="cg">
+      <div>
+        <h2 class="ch">Let's <em>build</em><br>something<br>resilient.</h2>
+        <p class="csub">Open to DevOps, Cloud Infrastructure, and SRE roles. Feel free to reach out anytime.</p>
+        <a href="Annavaram_Dinesh_Kumar_Reddy_Resume.pdf" download="Annavaram_Dinesh_Kumar_Reddy_Resume.pdf" class="btn btn-g">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Resume (PDF)
+        </a>
+      </div>
+      <div class="clinks">
+        <a href="mailto:annavaramdineshkumarreddy@gmail.com" class="clink">
+          <div class="cico"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6" fill="none" stroke="#6e7681" stroke-width="1.5"/></svg></div>
+          annavaramdineshkumarreddy@gmail.com
+        </a>
+        <a href="tel:+916302090226" class="clink">
+          <div class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="#6e7681" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.82a16 16 0 0 0 6 6l.93-.93a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16z"/></svg></div>
+          +91 6302090226
+        </a>
+        <a href="https://github.com/Dineshvirat123" target="_blank" class="clink">
+          <div class="cico"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg></div>
+          github.com/Dineshvirat123
+        </a>
+        <a href="https://hashnode.com/@dinesh29702" target="_blank" class="clink">
+          <div class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="#6e7681" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+          hashnode.com/@dinesh29702
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>dinesh@devops:~$ echo "Built with passion · Annavaram Dinesh Kumar Reddy · 2025"</p>
+</footer>
+
+<!-- PIPELINE STATUS TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="t-item"><span class="ok">✔</span> BUILD #47 PASSED — maven clean install</span>
+    <span class="t-item"><span class="ok">✔</span> SONARQUBE — 0 critical issues</span>
+    <span class="t-item"><span class="run">●</span> DEPLOY — kubernetes rolling update in progress</span>
+    <span class="t-item"><span class="ok">✔</span> ANSIBLE — 20/20 hosts configured</span>
+    <span class="t-item"><span class="ok">✔</span> TERRAFORM — infrastructure provisioned</span>
+    <span class="t-item"><span class="ok">✔</span> UPTIME — 99.9% · all systems operational</span>
+    <span class="t-item"><span class="ok">✔</span> BUILD #47 PASSED — maven clean install</span>
+    <span class="t-item"><span class="ok">✔</span> SONARQUBE — 0 critical issues</span>
+    <span class="t-item"><span class="run">●</span> DEPLOY — kubernetes rolling update in progress</span>
+    <span class="t-item"><span class="ok">✔</span> ANSIBLE — 20/20 hosts configured</span>
+    <span class="t-item"><span class="ok">✔</span> TERRAFORM — infrastructure provisioned</span>
+    <span class="t-item"><span class="ok">✔</span> UPTIME — 99.9% · all systems operational</span>
+  </div>
+</div>
+
+</body>
+</html>
